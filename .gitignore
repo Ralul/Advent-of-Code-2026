@@ -1,0 +1,24 @@
+# Build directories
+cmake-build-*/
+build/
+out/
+
+# C/C++ build artifacts
+*.o
+*.obj
+*.a
+*.so
+*.exe
+
+# Compiled day binaries (no file extension)
+src/day01_part1
+src/day01_part2
+
+# CLion / JetBrains personal files
+.idea/workspace.xml
+.idea/usage.statistics.xml
+.idea/shelf/
+
+# Compile databases and logs
+compile_commands.json
+*.log
