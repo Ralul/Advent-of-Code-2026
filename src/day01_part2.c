@@ -6,7 +6,7 @@ int main() {
         int times;
     };
 
-    FILE *fp = fopen("../input/day01_part2.txt", "r");
+    FILE *fp = fopen("../input/day01_part1.txt", "r");
 
     int numbers[1000];
 

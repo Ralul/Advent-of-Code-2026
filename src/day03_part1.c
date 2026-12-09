@@ -3,6 +3,34 @@
 #define MAX_COLS 1000
 #define MAX_ROWS 1000
 
+static int height;
+static int width;
+
+static int checkForTrees(char grid[MAX_ROWS][MAX_COLS], int row, int col, int size) {
+        char lt = grid[row][col], rt = grid[row][col + size-1], rb = grid[row+size-1][col+size-1], lb = grid[row+size-1][col];
+
+        if (lt == '#' && rt == '#' && lb == '#' && rb == '#') {
+            return 1;
+        }
+    return 0;
+}
+
+static int count(char grid[MAX_ROWS][MAX_COLS]) {
+    int count = 0;
+    for (int size = 2; size <= MAX_COLS; size++) {
+        for (int i = 0; i < height - size + 1; i++) {
+            for (int j = 0; j < width -size + 1; j++) {
+                int result = checkForTrees(grid, i, j, size);
+                count += result;
+            }
+        }
+    }
+
+    printf("%d counted \n", count);
+
+    return 1;
+}
+
 static int init(char grid[MAX_ROWS][MAX_COLS]) {
     FILE *fp = fopen("../input/day03_part1.txt", "r");
     if (fp == NULL) {
@@ -31,19 +59,17 @@ static int init(char grid[MAX_ROWS][MAX_COLS]) {
 int main() {
     static char grid[MAX_ROWS][MAX_COLS];
     int dims = init(grid);
-    int yMax = dims / MAX_COLS;
-    int xMax = dims % MAX_COLS;
+    height = dims / MAX_COLS;
+    width = dims % MAX_COLS;
 
-    for (int i = 0; i < yMax; i++) {
-        for (int j = 0; j < xMax; j++) {
+    for (int i = 0; i < height; i++) {
+        for (int j = 0; j < width; j++) {
             printf("%c", grid[i][j]);
         }
-        printf("\n");
+        printf("x \n");
     }
 
-    int size = 2;
-
-    
+    count(grid);
 
     return 0;
 }
